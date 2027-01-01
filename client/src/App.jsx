@@ -50,7 +50,6 @@ import CasesPage from './pages/CasesPage.jsx';
 import CaseDetailPage from './pages/CaseDetailPage.jsx';
 import LawyersPage from './pages/LawyersPage.jsx';
 import Breadcrumbs from './components/Breadcrumbs.jsx';
-import { RoleBadge } from './components/StatusBadge.jsx';
 import CaseFormDialog from './components/CaseFormDialog.jsx';
 import LawyerFormDialog from './components/LawyerFormDialog.jsx';
 import UserFormDialog from './components/UserFormDialog.jsx';
@@ -571,14 +570,6 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <div className="flex items-center gap-2 rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1">
-              <div className="text-right">
-                <p className="text-xs font-bold text-slate-900">{authUser.fullName}</p>
-                <p className="hidden text-[10px] text-slate-500 sm:block">{authUser.department}</p>
-              </div>
-              <RoleBadge role={authUser.role} />
-            </div>
-
             <button
               type="button"
               onClick={loadRoleWorkspaceData}

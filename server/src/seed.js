@@ -150,7 +150,7 @@ async function seedDatabase() {
     // 3. Seed 4 Role Accounts (+ secondary staff viewer)
     const users = await User.insertMany([
       {
-        fullName: 'Rajeshwar Prasad Sinha',
+        fullName: 'Navneet Mishra',
         email: 'superadmin@bsphcl.co.in',
         passwordHash: demoPasswordHash,
         role: 'Super Admin',
@@ -158,7 +158,7 @@ async function seedDatabase() {
         isActive: true,
       },
       {
-        fullName: 'Ananya Kumari Verma',
+        fullName: 'Sakshi',
         email: 'admin@bsphcl.co.in',
         passwordHash: demoPasswordHash,
         role: 'Admin',
@@ -175,7 +175,7 @@ async function seedDatabase() {
         lawyerId: demoLawyerProfile._id,
       },
       {
-        fullName: 'Vikash Chandra Jha',
+        fullName: 'Amrit',
         email: 'user@bsphcl.co.in',
         passwordHash: demoPasswordHash,
         role: 'User',
