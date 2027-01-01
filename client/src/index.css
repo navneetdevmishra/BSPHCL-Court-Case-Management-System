@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bsphcl-navy: #0F2A5C;
+  --color-bsphcl-navy-hover: #0B1F44;
+  --color-bsphcl-border: #E2E8F0;
+  --color-bsphcl-bg: #F8FAFC;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: #F8FAFC;
+    color: #0F172A;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #0F2A5C;
+    outline-offset: 2px;
+  }
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.5rem 0.875rem;
+  border-radius: 4px;
+  border: 1px solid #FFFFFF;
+  background-color: #0F2A5C;
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Sharp enterprise surface helpers */
+.gov-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 4px;
+}
+
+/* Native <dialog> modal rules */
+dialog.ccms-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid #CBD5E1;
+  border-radius: 4px;
+  background-color: #FFFFFF;
+  color: #0F172A;
+  max-inline-size: min(94dvw, 48rem);
+  inline-size: 100%;
+  max-block-size: min(90dvh, 54rem);
+}
+
+dialog.ccms-dialog.ccms-dialog-sm {
+  max-inline-size: min(94dvw, 28rem);
+}
+
+dialog.ccms-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.ccms-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.ccms-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(15, 23, 42, 0.55);
+}
+
+/* Enterprise Inputs & :user-invalid Validation */
+.ccms-input {
+  width: 100%;
+  min-block-size: 38px;
+  padding: 0.4375rem 0.6875rem;
+  border: 1px solid #CBD5E1;
+  border-radius: 4px;
+  background-color: #FFFFFF;
+  color: #0F172A;
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.ccms-input:focus {
+  border-color: #0F2A5C;
+}
+
+.ccms-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #DC2626;
+  background-color: #FEF2F2;
+}
+
+.ccms-error-msg {
+  display: none;
+  margin-block-start: 0.25rem;
+  color: #B91C1C;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.ccms-input:is(:user-invalid, .user-invalid-fallback) + .ccms-error-msg {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+/* Compact Data-Dense Enterprise Table */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(68dvh, 42rem);
+  scrollbar-gutter: stable;
+  container-type: inline-size;
+  overscroll-behavior: contain;
+}
+
+.ccms-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.ccms-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background-color: #F8FAFC;
+}
+
+.ccms-table th {
+  border-block-end: 1px solid #CBD5E1;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #334155;
+  white-space: nowrap;
+}
+
+.ccms-table th:not(:has(> button)) {
+  padding: 0.625rem 0.75rem;
+}
+
+.ccms-table th > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  inline-size: 100%;
+  min-block-size: 38px;
+  padding: 0.625rem 0.75rem;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ccms-table th > button:hover {
+  background-color: #EFF6FF;
+  color: #0F2A5C;
+}
+
+.ccms-table td {
+  padding: 0.625rem 0.75rem;
+  border-block-end: 1px solid #E2E8F0;
+  vertical-align: top;
+}
+
+.ccms-table tbody tr:hover {
+  background-color: #F8FAFC;
+}
+
+@container (width < 680px) {
+  .ccms-table,
+  .ccms-table thead,
+  .ccms-table tbody,
+  .ccms-table tr,
+  .ccms-table th,
+  .ccms-table td {
+    display: block;
+  }
+
+  .ccms-table thead {
+    display: none;
+  }
+
+  .ccms-table tbody tr {
+    margin-block-end: 0.75rem;
+    padding: 0.625rem;
+    border: 1px solid #E2E8F0;
+    border-radius: 4px;
+    background-color: #FFFFFF;
+  }
+
+  .ccms-table td {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.375rem 0.25rem;
+    border-block-end: 1px solid #F1F5F9;
+  }
+
+  .ccms-table td:last-child {
+    border-block-end: 0;
+  }
+
+  .ccms-table td[data-label]::before {
+    content: attr(data-label) ":";
+    font-weight: 600;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #475569;
+  }
+}
+
+@media (forced-colors: active) {
+  .ccms-status-badge {
+    border: 1px solid ButtonText;
+  }
+  [aria-current="page"] {
+    outline: 2px solid Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
